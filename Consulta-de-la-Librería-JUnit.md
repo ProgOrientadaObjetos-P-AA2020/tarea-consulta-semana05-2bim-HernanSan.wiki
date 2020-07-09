@@ -24,3 +24,136 @@ Además de estos elementos básicos anteriores, a la hora de implementar las pru
 * Los métodos de prueba (los que están anotados con @Test), tendrán como nombre el mismo nombre que el del método probado, pero con prefijo test-. 
 
 * Aunque dentro de un método de prueba podemos poner tantos assert como queramos, es recomendable crear un método de prueba diferente por cada caso de prueba que tengamos.
+
+# Ejemplo 
+
+package example;
+
+public class MiClase {
+
+    public int numero_mayor(int a, int b, int c) {
+
+        if (a > b && a > c) {
+
+            return a;
+
+        } else if (c > b) {
+
+            return c;
+
+        } else {
+
+            return b;
+
+        }
+
+    }
+    
+}
+
+ @Test
+
+ 2     public void testNumero_mayor() {
+
+ 3         System.out.println("numero_mayor");
+
+ 4         int a = 0;
+
+ 5         int b = 0;
+
+ 6         int c = 0;
+
+ 7         MiClase instance = new MiClase();
+
+ 8         int expResult = 0;
+
+ 9         int result = instance.numero_mayor(a, b, c);
+
+10         assertEquals(expResult, result);
+
+11         // TODO review the generated test code and remove the default call to fail.
+
+12         fail("The test case is a prototype.");
+
+13     }
+
+@Test
+    public void testNumero_mayor_caso1() {       
+ 
+        int a = 5;
+
+        int b = 3;
+
+        int c = 7;
+
+        MiClase instance = new MiClase();
+
+        int expResult = 7;
+
+        int result = instance.numero_mayor(a, b, c);
+
+        assertEquals(expResult, result);        
+
+    }
+
+
+
+    @Test
+
+    public void testNumero_mayor_caso2() {        
+
+        int a = 5;
+
+        int b = 3;
+
+        int c = 4;
+
+        MiClase instance = new MiClase();
+
+        int expResult = 5;
+
+        int result = instance.numero_mayor(a, b, c);
+
+        assertEquals(expResult, result);        
+
+    }
+    
+    @Test
+
+    public void testNumero_mayor_caso3() {        
+
+        int a = 5;
+
+        int b = 7;
+
+        int c = 6;
+
+        MiClase instance = new MiClase();
+
+        int expResult = 7;
+
+        int result = instance.numero_mayor(a, b, c);
+
+        assertEquals(expResult, result);        
+
+    }
+    
+    @Test
+
+    public void testNumero_mayor_caso4() {        
+
+        int a = 5;
+
+        int b = 7;
+
+        int c = 9;
+
+        MiClase instance = new MiClase();
+
+        int expResult = 9;
+
+        int result = instance.numero_mayor(a, b, c);
+
+        assertEquals(expResult, result);       
+ 
+    }
